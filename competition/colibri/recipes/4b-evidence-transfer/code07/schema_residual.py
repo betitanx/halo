@@ -1,4 +1,4 @@
-"""Optional R07 term in the Nadia-style Clef joint residual scorer."""
+"""Optional bilinear term in the Nadia-style Clef joint residual scorer."""
 import math
 import torch
 
@@ -19,11 +19,11 @@ class StateOptionResidual(torch.nn.Module):
         return self.original(features) + extra
 
 def configure_head(head, run):
-    """Apply the registered R06/R07 change after initializing the shared head."""
-    if run not in {"R06","R07"}:
+    """Apply the registered decision-head configuration after initializing the shared head."""
+    if run not in {"standard","bilinear"}:
         raise ValueError(f"Unknown 4B arm: {run}")
-    if run == "R07":
+    if run == "bilinear":
         if isinstance(head.residual_scorer,StateOptionResidual):
-            raise ValueError("R07 residual is already installed")
+            raise ValueError("bilinear residual is already installed")
         head.residual_scorer = StateOptionResidual(head.residual_scorer)
     return head

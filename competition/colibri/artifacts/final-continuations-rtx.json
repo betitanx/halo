@@ -6,7 +6,7 @@
   "gpu": "1x RTX PRO 6000 BF16",
   "jev": "hosted API",
   "macro_15_pct": {
-    "Colibri-2B R03-C2": 67.559,
+    "Colibri-2B": 67.559,
     "Nadia 1.5 Small": 53.262,
     "Josev-2B": 66.683,
     "Concord-2B": 65.477,
@@ -14,7 +14,7 @@
     "Decision 2.0 Sol-2B": 66.705,
     "d3.1-nano": 75.716,
     "Jev oficial (API)": 79.791,
-    "Colibri-4B R07-C4": 72.147,
+    "Earlier 4B action-availability checkpoint": 72.147,
     "Nadia 1.5 Large": 73.994,
     "Qwen3.5-4B-Decision": 66.322,
     "Decision 2.0 Nox-4B": 74.171,
@@ -23,7 +23,7 @@
     "Amber-4B": 76.05
   },
   "checkpoints": {
-    "R03-C2": {
+    "Colibri-2B": {
       "repository_base_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
       "weights_sha256": {
         "adapter_config.json": "35299e804d438108be5fabbac146c461cfc1f6893b13ca7890009a6477124eee",
@@ -35,7 +35,7 @@
       "maximum_probability_difference_cpu_rtx": 0.0029047657079314115,
       "complete_native_public_03_score": null
     },
-    "R07-C4": {
+    "Earlier 4B action-availability checkpoint": {
       "repository_base_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
       "weights_sha256": {
         "adapter_config.json": "3e0aca110bf710d442e06a05381df9a7a38d32c89cbb42fed3f553f299a0cc44",
@@ -51,18 +51,18 @@
       "complete_native_public_03_score": null
     }
   },
-  "selection_R07": {
+  "selection_4b": {
     "NWS_missing_operations": {
-      "R07-C4": 59,
-      "R07-C2": 55,
+      "Earlier 4B action-availability checkpoint": 59,
+      "Earlier 4B inference checkpoint": 55,
       "cases": 63
     },
     "NWS_present_operations": {
-      "R07-C4": 63,
-      "R07-C2": 63,
+      "Earlier 4B action-availability checkpoint": 63,
+      "Earlier 4B inference checkpoint": 63,
       "cases": 63
     },
-    "R07-C2_macro15_pct": 73.061
+    "Earlier 4B inference checkpoint_macro15_pct": 73.061
   },
   "method": "Macro equally weights 15 slices including unsupported fields as incorrect. The final panel was separate from checkpoint selection and known from earlier comparisons. Previous Public 0.3 scores belong to earlier checkpoints."
 }

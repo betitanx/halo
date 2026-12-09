@@ -7,43 +7,43 @@
     "reference_tokens": 222225241
   },
   "arms": {
-    "R01": {
+    "2B LoRA control": {
       "family": "Colibri-2B",
       "provider": "Modal / SkyPilot",
       "hypothesis": "LoRA · controle",
       "wave": 1
     },
-    "R02": {
+    "2B marker residual": {
       "family": "Colibri-2B",
       "provider": "Modal / SkyPilot",
       "hypothesis": "Residual nos 26 códigos",
       "wave": 1
     },
-    "R03": {
+    "2B evidence penalty": {
       "family": "Colibri-2B",
       "provider": "Modal / SkyPilot",
       "hypothesis": "Penalidade de evidência",
       "wave": 2
     },
-    "R04": {
+    "2B Brier objective": {
       "family": "Colibri-2B",
       "provider": "Modal / SkyPilot",
       "hypothesis": "NLL + Brier",
       "wave": 2
     },
-    "R05": {
+    "2B LoRA+": {
       "family": "Colibri-2B",
       "provider": "Modal / SkyPilot",
       "hypothesis": "LoRA+ · taxas A/B",
       "wave": 3
     },
-    "R06": {
+    "4B standard head": {
       "family": "Colibri-4B",
       "provider": "Hugging Face Jobs",
       "hypothesis": "Clef + LoRA+",
       "wave": 3
     },
-    "R07": {
+    "4B bilinear head": {
       "family": "Colibri-4B",
       "provider": "Hugging Face Jobs",
       "hypothesis": "Clef + residual bilinear",
@@ -67,20 +67,20 @@
   "panels": [
     {
       "id": 1,
-      "label": "R01 e R02",
+      "label": "2B LoRA control e 2B marker residual",
       "candidates": [
-        "R01",
-        "R02"
+        "2B LoRA control",
+        "2B marker residual"
       ],
       "winners": 1,
       "split": "dev"
     },
     {
       "id": 2,
-      "label": "R03 e R04",
+      "label": "2B evidence penalty e 2B Brier objective",
       "candidates": [
-        "R03",
-        "R04"
+        "2B evidence penalty",
+        "2B Brier objective"
       ],
       "winners": 1,
       "split": "dev"
@@ -89,13 +89,13 @@
       "id": 3,
       "label": "Final por porte",
       "candidates": [
-        "R01",
-        "R02",
-        "R03",
-        "R04",
-        "R05",
-        "R06",
-        "R07"
+        "2B LoRA control",
+        "2B marker residual",
+        "2B evidence penalty",
+        "2B Brier objective",
+        "2B LoRA+",
+        "4B standard head",
+        "4B bilinear head"
       ],
       "winners": 2,
       "split": "reserve"
@@ -106,7 +106,7 @@
       "id": "DI-01",
       "family": "Colibri-2B",
       "stage": "Primeira onda",
-      "run": "R01"
+      "run": "2B LoRA control"
     },
     {
       "id": "DI-02",
@@ -134,7 +134,7 @@
     "seed": 3407,
     "job_labels": {
       "project": "colibri-decision",
-      "run": "R06 ou R07"
+      "run": "4B standard head ou 4B bilinear head"
     },
     "hourly_usd": [
       2.75,
@@ -147,7 +147,7 @@
     "choose_two_if": "same global batch, at least 2x end-to-end throughput, fits combined credit including evaluation and pilots"
   },
   "four_b": {
-    "initialization": "Fresh Qwen and freshly initialized Clef head. R06/R07 share initial common parameter values.",
+    "initialization": "Fresh Qwen and freshly initialized Clef head. 4B standard head/4B bilinear head share initial common parameter values.",
     "global_batch": 64,
     "tail_examples": 8,
     "updates": 13879,
@@ -159,7 +159,7 @@
     "lr_head": 0.0001,
     "precision": "BF16",
     "schedule": "cosine, 694 warmup updates",
-    "architecture_r07": "zero-initialized 512 by 512 bilinear state-option residual, scaled by sqrt(512)",
+    "bilinear_architecture": "zero-initialized 512 by 512 bilinear state-option residual, scaled by sqrt(512)",
     "native_epoch": {
       "format": "Nadia-1.5 Large public choice contract (pergunta_clef and codificar_cabecalho)",
       "rows": 888200,
@@ -181,7 +181,7 @@
     "wave2": "panel-1",
     "wave3": "panel-2",
     "hf_full_training": "panel-2 plus 4B data, restore, capacity and credit preflight",
-    "panel-3": "R01 through R07 complete and both family winners locked on DEV",
+    "panel-3": "2B LoRA control through 4B bilinear head complete and both family winners locked on DEV",
     "DI-02": "panel-3",
     "DI-03": "panel-3"
   }

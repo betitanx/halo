@@ -1,5 +1,5 @@
 name: colibri-oficial
-workdir: ./competition/colibri
+workdir: .
 resources:
   infra: modal
   accelerators: RTX-PRO-6000:1
@@ -10,10 +10,10 @@ resources:
 volumes:
   /mnt/colibri: colibri-oficial-1204
 envs:
-  ARM: control
-  RUN_ID: r01
+  ARM: evidence
+  RUN_ID: colibri-2b-evidence
   SEED: '3407'
-  ALLOWED_SECONDS: '34950'
+  ALLOWED_SECONDS: '36718'
   PREFIX_CHECKPOINT: ''
   OMP_NUM_THREADS: '2'
   TOKENIZERS_PARALLELISM: 'false'

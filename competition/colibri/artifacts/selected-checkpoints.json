@@ -1,17 +1,16 @@
 {
   "schema": 1,
-  "primary": "R03-C2",
-  "companion": "R07-C5 B",
+  "primary": "Colibri-2B",
+  "companion": "Colibri-4B",
   "cloud_compute_usd_for_release_validation": 0,
   "models": {
-    "R03-C2": {
+    "Colibri-2B": {
       "base_model": "Qwen/Qwen3.5-2B",
       "base_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
       "weights_sha256": {
         "adapter_config.json": "35299e804d438108be5fabbac146c461cfc1f6893b13ca7890009a6477124eee",
         "adapter_model.safetensors": "0b845bc56549fbeaf32725d8d29fe208a0d4fb6463cbebae964591598411382d"
       },
-      "archive_sha256": "295a2cf09bb55e6f2f028d127d3b5157570fd1ed3c7b0617c9e4a12318c9af38",
       "native_tokens": 268803035,
       "public_03_full_score": null,
       "rtx_15_slices": {
@@ -53,7 +52,7 @@
               "sorted_uid_sha256": "42a082c3f5f7a57b5f198bd661d6fd283df86aa8e903b24afafa4d4c74d5239e",
               "reserve_choices_sha256": "247b7c7a25bc06b68a53d92c7507bcaad770964d01839653333faf656e1fe877"
             },
-            "c2": {
+            "colibri_2b": {
               "accuracy": 0.7476813779239766,
               "reserve_requests": 1184,
               "reserve_fields": 1392,
@@ -106,7 +105,7 @@
               "sorted_uid_sha256": "42a082c3f5f7a57b5f198bd661d6fd283df86aa8e903b24afafa4d4c74d5239e",
               "reserve_choices_sha256": "247b7c7a25bc06b68a53d92c7507bcaad770964d01839653333faf656e1fe877"
             },
-            "c2": {
+            "colibri_2b": {
               "accuracy": 0.7476813779239766,
               "reserve_requests": 1184,
               "reserve_fields": 1392,
@@ -159,7 +158,7 @@
               "sorted_uid_sha256": "42a082c3f5f7a57b5f198bd661d6fd283df86aa8e903b24afafa4d4c74d5239e",
               "reserve_choices_sha256": "247b7c7a25bc06b68a53d92c7507bcaad770964d01839653333faf656e1fe877"
             },
-            "c2": {
+            "colibri_2b": {
               "accuracy": 0.7476813779239766,
               "reserve_requests": 1184,
               "reserve_fields": 1392,
@@ -188,24 +187,24 @@
         ],
         "mean_accuracy": {
           "base": 0.6577462536549707,
-          "c2": 0.7476813779239766
+          "colibri_2b": 0.7476813779239766
         },
         "independent_check": "Recomputed equal-task macro from raw logits for all 1,392 reserve fields and all six invocations. reserve_choices_sha256 hashes the sorted field-ID/argmax pairs and excludes timings."
       },
       "hub": "betitanx/Colibri-2B",
-      "hub_revision": "1df73572bc325edf2d50c604f0e575ba05d39d55"
+      "hub_revision": "0470cd970d873e9f7c15cfb54f89f52d246fd97f",
+      "original_training_archive_sha256": "295a2cf09bb55e6f2f028d127d3b5157570fd1ed3c7b0617c9e4a12318c9af38"
     },
-    "R07-C5 B": {
+    "Colibri-4B": {
       "base_model": "Qwen/Qwen3.5-4B",
       "base_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
       "weights_sha256": {
         "adapter_config.json": "3e0aca110bf710d442e06a05381df9a7a38d32c89cbb42fed3f553f299a0cc44",
         "adapter_model.safetensors": "7f1a3169eb2f2ad0ca282554076e3b71219e280752dfc92243e70800747232a8",
         "joint_head_config.json": "da72a7f5fe36a0be5b92c63eb51fc5ef789e9469f9373e94b3b4147694543557",
-        "colibri_config.json": "fe734b144938eb968693972ba39144a641c616dc8eb3f35098e09bd9e89239f1",
+        "colibri_config.json": "5a5850a3076742a94c1c92b789ed4467d7d47e8fef75a42d328737b54db4926f",
         "joint_head.safetensors": "abd84145716459fe55e656ae115c8ec1d909af277578000628a11e23de7d78c7"
       },
-      "archive_sha256": "a0cbb5a8f8c062464b7f38b106f971f31979ecede9b2d58761b2fc3f623ec80b",
       "native_tokens": 514173719,
       "public_03_full_score": null,
       "last_training_stage": {
@@ -218,9 +217,9 @@
       },
       "evaluation_device": "Apple M4. MLX BF16 backbone and PyTorch decision head.",
       "development_pairs": {
-        "C5": 42,
-        "A": 120,
-        "B": 134
+        "parent": 42,
+        "lexical_control": 120,
+        "released": 134
       },
       "development_pairs_per_arm": 192,
       "transfer": {
@@ -356,7 +355,8 @@
         }
       },
       "hub": "betitanx/Colibri-4B",
-      "hub_revision": "cc4985f882ea1e9617206a2ee6c877aea857405c"
+      "hub_revision": "c1d2820535f9aa454540d3676d5d9b471d7ac23f",
+      "original_training_archive_sha256": "a0cbb5a8f8c062464b7f38b106f971f31979ecede9b2d58761b2fc3f623ec80b"
     }
   }
 }

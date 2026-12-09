@@ -1,6 +1,6 @@
 {
   "scope": "Official HF training only. Timings include initialization, checkpoints and export. Quality is evaluated separately.",
-  "run": "R07",
+  "run": "4B bilinear head",
   "release": "5aa0de992c20c7a8",
   "hardware": "rtx-pro-6000x2",
   "gpus": 2,
@@ -10,7 +10,7 @@
   "finished_utc": "2026-12-05T09:23:07.906000+00:00",
   "duration_s": 31684,
   "model": {
-    "run": "R07",
+    "run": "4B bilinear head",
     "base": "Qwen/Qwen3.5-4B",
     "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
   },

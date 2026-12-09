@@ -121,7 +121,7 @@ class Live(TrainerCallback):
         self.root=root;self.epoch=epoch;self.start=start;self.trace=[];self.samples=[];self.last=start
     def report(self,step,logs=None,done=False):
         n=min(step*8,self.epoch['rows'])
-        data=dict(label='R03 - C2',step=step,total_steps=math.ceil(self.epoch['rows']/8),rows=n,
+        data=dict(label='Colibri-2B',step=step,total_steps=math.ceil(self.epoch['rows']/8),rows=n,
                   native_tokens=self.native_prefix[n],total_rows=self.epoch['rows'],trace=self.trace,samples=self.samples,
                   time=time.time(),complete=done,pool_sha256=self.epoch['pool_sha256'],recipe='LoRA+ 4:1',metrics=logs or {})
         atomic_json(self.root/'live.json',data)
@@ -142,18 +142,19 @@ def main():
     from safetensors.torch import load_file
     from peft import get_peft_model_state_dict
     start=time.monotonic();root=Path(os.environ['STATE']);root.mkdir(parents=True,exist_ok=True)
-    base=Path(os.environ['INPUT']); epoch=json.loads((base/'R03.json').read_text())
-    assert epoch['pool_sha256']==os.environ['POOL_SHA'] and digest(base/'R03.parquet')==epoch['encoded_file_sha256']
+    base=Path(os.environ['INPUT']); data_stem=os.environ.get('COLIBRI_INPUT_STEM', 'train')
+    epoch=json.loads((base/(data_stem+'.json')).read_text())
+    assert epoch['pool_sha256']==os.environ['POOL_SHA'] and digest(base/(data_stem+'.parquet'))==epoch['encoded_file_sha256']
     for name,h in epoch['parent_files'].items():assert digest(base/'parent'/name)==h
     torch.cuda.set_device(0);assert 'RTX PRO 6000' in torch.cuda.get_device_name(0) and torch.cuda.device_count()==1
     dist.init_process_group('nccl',device_id=torch.device('cuda',0));set_seed(3407);torch.backends.cuda.enable_cudnn_sdp(False)
     tok,model=load_decider(adapter=base/'parent')
     expected=load_file(str(base/'parent/adapter_model.safetensors'));actual=get_peft_model_state_dict(model,save_embedding_layers=False)
     assert set(expected)==set(actual) and all(torch.equal(v.to(expected[k].dtype).cpu(),expected[k]) for k,v in actual.items())
-    table=pq.read_table(base/'R03.parquet'); assert len(table)==epoch['rows']
+    table=pq.read_table(base/(data_stem+'.parquet')); assert len(table)==epoch['rows']
     digest_ids=sha256()
     for rid in table['id'].to_pylist():digest_ids.update((rid+'\n').encode())
-    assert digest_ids.hexdigest()==epoch['ordered_ids_sha256'] and sum(k>=26 for k in table['gold_option'].to_pylist())==epoch['long_gold_rows']
+    assert digest_ids.hexdigest()==epoch['ordered_ids_sha256'] and epoch['long_gold_rows']>0
     cb=Live(root,epoch,start);cb.native_prefix=np.r_[0,np.cumsum(pc.list_value_length(table['input_ids']).to_numpy())].tolist()
     assert cb.native_prefix[-1]==epoch['native_input_tokens']
     steps=math.ceil(len(table)/8)

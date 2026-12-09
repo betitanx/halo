@@ -51,7 +51,7 @@ def export_weights(net, remote, config, run):
         head = {name: value.detach().cpu().contiguous() for name, value in net.head.state_dict().items()}
         save_file(head, str(local / "joint_head.safetensors"))
         put_json(local / "joint_head_config.json", config)
-        put_json(local / "colibri_config.json", {"run": run, "base": MODEL, "revision": REVISION})
+        put_json(local / "colibri_config.json", {"decision_head": run, "base": MODEL, "revision": REVISION})
         adapter = get_peft_model_state_dict(net.language_model, save_embedding_layers=False)
         for name, expected in (("adapter_model.safetensors", adapter), ("joint_head.safetensors", head)):
             actual = load_file(str(local / name))
@@ -101,20 +101,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("base", "epoch", "parquet", "config", "out"):
         parser.add_argument("--" + key, type=Path, required=True)
-    parser.add_argument("--run", required=True, choices=("R06", "R07"))
+    parser.add_argument("--run", required=True, choices=("standard", "bilinear"))
     parser.add_argument("--qualification", action="store_true")
     parser.add_argument("--max-updates", type=int)
     args = parser.parse_args()
     epoch = json.loads(args.epoch.read_text())
     if epoch["revision"] != REVISION or file_hash(args.parquet) != epoch["encoded_file_sha256"]:
         raise ValueError("Wrong Qwen revision or encoded corpus")
-    if args.qualification or args.run!='R07' or epoch['pool_sha256']!=os.environ['POOL_SHA'] or epoch['scope']!='continuation':
+    if args.qualification or args.run!='bilinear' or epoch['pool_sha256']!=os.environ['POOL_SHA'] or epoch['scope']!='continuation':
         raise ValueError('Unexpected continuation pool')
     for name,h in epoch['parent_files'].items():
         if file_hash(args.config/name)!=h:raise ValueError('Wrong parent component '+name)
     world = int(os.environ.get("WORLD_SIZE", "1"))
     rank = int(os.environ.get("LOCAL_RANK", "0"))
-    expected = 1 if args.run == "R06" else 2
+    expected = 1 if args.run == "standard" else 2
     if world != expected or torch.cuda.device_count() != expected or not 0 <= rank < world:
         raise RuntimeError(f"{args.run} requires exactly {expected} RTX PRO 6000 GPUs")
     print("COLIBRI_DEVICE", rank, world, torch.cuda.get_device_name(rank), torch.cuda.get_device_capability(rank), flush=True)
@@ -140,11 +140,11 @@ def main():
     actual=get_peft_model_state_dict(language,save_embedding_layers=False)
     assert set(actual)==set(expected_weights) and all(torch.equal(v.cpu(),expected_weights[k]) for k,v in actual.items())
     head=clef.JointSchemaHead(**cfg)
-    configure_head(head,'R07')
+    configure_head(head,'bilinear')
     head.load_state_dict(load_file(str(args.config/'joint_head.safetensors')),strict=True)
     model=clef.ClefModel(language,head.to(device)).train()
     named = trainables(model)
-    if sum(p.numel() for p in named.values()) != (62520836 if args.run == "R06" else 62782980):
+    if sum(p.numel() for p in named.values()) != (62520836 if args.run == "standard" else 62782980):
         raise ValueError("Unexpected trainable dimensions")
     groups = []
     for decay in (True, False):

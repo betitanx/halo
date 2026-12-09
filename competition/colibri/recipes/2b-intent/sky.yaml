@@ -1,4 +1,4 @@
-name: colibri-r03-c1
+name: colibri-2b-intent
 workdir: ./code03
 resources:
   infra: modal
@@ -10,6 +10,8 @@ resources:
 volumes:
   /mnt/colibri: colibri-oficial-1204
 envs:
+  COLIBRI_INPUT_DIR: ''
+  COLIBRI_INPUT_STEM: train
   TRAIN_SECONDS: '9750'
   POOL_SHA: '72d53e0828ea46191d1a9fddd0cc26c646d39270094dc176cba6c711250786e5'
   TOKENIZERS_PARALLELISM: 'false'
@@ -18,7 +20,7 @@ envs:
 run: |
   set -euo pipefail
   export HF_HUB_CACHE=/mnt/colibri/base-cache/hub
-  export INPUT=/mnt/colibri/continuations/${POOL_SHA:0:16}/r03-c1
+  export INPUT="${COLIBRI_INPUT_DIR:-/mnt/colibri/continuations/${POOL_SHA:0:16}/2b-intent}"
   export STATE="$INPUT/result"
   export PYTHONPATH="/workspace:/usr/local/lib/python3.12/dist-packages:/usr/local/lib/python3.12/site-packages"
   exec timeout -k 15 9920 /usr/bin/python3.12 -m torch.distributed.run --standalone --nproc_per_node=1 -- train.py

@@ -3,7 +3,7 @@ from peft import LoraConfig,get_peft_model
 from schema_residual import configure_head
 
 def make_decider(backbone, adapter_config, head_config, run, clef):
-    if run not in ('R06','R07'):
+    if run not in ('standard','bilinear'):
         raise ValueError("Unexpected arm")
     backbone.config.use_cache=False
     lora=LoraConfig(r=adapter_config['r'],lora_alpha=adapter_config['lora_alpha'],

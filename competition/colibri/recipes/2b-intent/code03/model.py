@@ -1,4 +1,4 @@
-"""Decision adapters for the frozen text backbone, including the R02 residual."""
+"""Decision adapters for the frozen text backbone, including the option-marker residual."""
 import string
 
 import torch
