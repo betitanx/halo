@@ -23,23 +23,23 @@ schema: 1
 #   optimization    opt-<model>   make Halo train that model faster or with less memory
 #   post-training   ft-<model>    post-train that model with Halo so it gets better at something useful
 # The models: gpt-oss, gemma, mistral, inkling, nemotron, hf, meta.
-track: ""
+track: "ft-hf"
 
 # Best-use tracks this project also enters, one per partner platform you used:
 #   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
 # They aren't separate projects. Each is judged on its own.
-partner_tracks: []
+partner_tracks: ["modal"]
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
+title: "Colibri decision models for English and Brazilian Portuguese"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
+description: "Halo post-training for evidence-based decisions. Qwen3.5-2B and the released R03-C2 adapter are the primary comparison. R07-C5 B is the companion 4B model."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
 # and the submitted commit is your submission.
-base_commit: ""
+base_commit: "f08583f65e4bb927f0f3d61d6d16daaa01ef7824"
 
 # ------------------------------------------------------------------------------------------------------------
 # 2. How we run it                                                                              (every track)
@@ -54,10 +54,10 @@ base_commit: ""
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
+  command: 'python competition/colibri/replay.py --workdir /tmp/colibri-eval --split reserve --model "$MODEL" --revision "$REVISION" --seed "$SEED"'
   config: ""        # path of the configuration it uses, if any
   gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
+  hardware: "RTX 6000 PRO"      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
   minutes: null     # how long the command takes on that hardware
 
 # ------------------------------------------------------------------------------------------------------------
@@ -68,18 +68,18 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
+  metric: "Six-task held-out macro accuracy"
+  unit: "fraction"
+  baseline: 0.6577462536549707
+  value: 0.7476813779239766
+  repeats: 3
+  seed: 3407
+  conditions: "Apple M4 16 GB, MLX BF16, greedy restricted logits. Equal weights for six tasks on 1,184 reserve requests. Temperature is fitted separately on 477 calibration requests. Inference seeds 3408, 3409 and 3410. Each multi-example Apple batch checks its first field against a singleton. The full batch is rescored individually if the argmax differs or any option probability differs by more than 0.05. Training seed 3407. GPU runtime for the released checkpoint remains unmeasured."
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points: [{"label": "Apple M4 / inference seed 3408", "baseline": 0.6577462536549707, "value": 0.7476813779239766}, {"label": "Apple M4 / inference seed 3409", "baseline": 0.6577462536549707, "value": 0.7476813779239766}, {"label": "Apple M4 / inference seed 3410", "baseline": 0.6577462536549707, "value": 0.7476813779239766}]
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -102,15 +102,19 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "https://huggingface.co/betitanx/Colibri-2B"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
+  recipe: "competition/colibri/recipes/r03-c2/sky.yaml"
+  command: "cd competition/colibri/recipes/r03-c2 && sky launch -y sky.yaml"  # Last stage from the pinned R03-C1 parent
   dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
+  dataset_code: "competition/colibri/curation"      # path of the code that generated it
+  generated_with:
+    - "OpenAI (upstream WANLI): GPT-3"
+    - "Anthropic (upstream HH-RLHF): context-distilled 52B and helpfulness policy variants"
+    - "Eikos authors (upstream): Qwen3.8-27B"
+    - "Eikos authors (upstream): GLM-5.3-Flash"
+  eval_command: 'python competition/colibri/replay.py --workdir /tmp/colibri-eval --split reserve --model "$MODEL" --revision "$REVISION" --seed "$SEED"'      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
+  eval_data: "competition/colibri/panel-sources.json"         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
   post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
                         # about what you fine-tuned with Halo, with a link to your writeup
 
@@ -120,7 +124,7 @@ finetune:
 # Every platform you list must also be in the "Platforms used" section of your writeup: what ran where, how
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
-  used: ""          # which partner platforms you used, and for what
+  used: "SkyPilot ran five one-RTX PRO 6000 Halo training passes on Modal (US$170.51) and its official benchmarks (US$12.16). HF Jobs ran the companion 4B epochs on one GPU for R06 and two for R07."
   url: ""           # where to look at what you built, for example a demo
   video: ""
 
@@ -149,17 +153,41 @@ final_review: false
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
 trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
+builds_on:
+  - "Qwen3.5-2B, the pretrained backbone at 15852e8c16360a2fea060d615a32b45270f8a8fc (https://huggingface.co/Qwen/Qwen3.5-2B)"
+  - "Decision Index, official Public evaluation kit at 25c6ec7b6b5f44a216c63c3a700de3a9c6d6699d (https://github.com/apolinario/decision-index)"
+  - "Nadia-1.5, prior published decision-model experiments that informed our abstention, evidence and calibration hypotheses (https://framerusercontent.com/assets/1lCPzw9wkxbdSDGt7xEzGg9nq0.pdf)"
+  - "artinos/Nadia-1.5-Large at dc7522d0e1537fce32a5d536a2d3f5888398e202 supplies the Clef architecture, native encoding and adapter configuration for the 4B experiments. The heads and adapters are trained from fresh initial weights."
+  - "Qwen/Qwen3.5-4B, the frozen backbone for R06 and R07, at 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
+  - "Eleven upstream training sources and the six-task panel sources, credited in competition/colibri/curation/sources.json and competition/colibri/panel-sources.json"
 writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+artifacts:
+  - "competition/colibri/artifacts/selected-checkpoints.json"
+  - "competition/colibri/artifacts/r07-c5-b-retention.csv"
+  - "competition/colibri/artifacts/final-continuations-rtx.json"
+  - "competition/colibri/artifacts/r03-training-recipe.json"
+  - "competition/colibri/artifacts/r07-full-epoch.json"
+  - "competition/colibri/artifacts/seven-run-protocol.json"
+agents: [{name: "Codex", model: "GPT-6"}]          # coding agents used: - {name: "Claude Code", model: "..."}
+notes: "The initial curriculum used converted upstream sources. The continuation pools and stages have separate receipts. The final B stage uses authored synthetic EN and pt-BR procedural evidence scenarios. Some public datasets also carry upstream generated annotations."
+limitations: "The adapted MQuAKE development cases admit an exact option-to-fact matching shortcut. Many QASC items also expose a complete option in one fact. Separate lexical controls measure how often these cues suffice. Accuracy on these tasks gives limited evidence of multi-hop reasoning."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
-extra: {}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
+extra:
+  selected_continuations: "Primary R03-C2 and companion R07-C5 B. Revisions, separate token counts, archive hashes and measurements are in competition/colibri/artifacts/selected-checkpoints.json."
+  judge_hardware: "run.hardware is the target NVIDIA GPU. The reported paired results are local M4 measurements. run.minutes is pending a timed run of these exports on the target GPU."
+  training_lineage: "R03, R03-C1, R03-C2. See competition/colibri/recipes and primary checkpoint receipts. R07-C5 B adds 1,174,608 native input tokens to R07-C5."
+  companion_results: "On the M4, R07-C5 B scored 140/192 evidence-changing transfer pairs against 30/192 for Nadia 1.5 Large. Its 15-benchmark macro was 75.22% versus 73.94%, 7 wins, 1 tie, 7 losses."
+  official_4b_topology: "R06 uses one RTX PRO 6000 and R07 uses two in one HF Job. Both start from Qwen3.5-4B on the same ordered 888,200 decisions with a global batch of 64."
+  model: "Qwen/Qwen3.5-2B"
+  first_wave_development: "Six equally weighted tasks on 707 development requests. Original Qwen 66.37%, R01 74.16%, R02 73.99%. Selection used development before opening Public."
+  first_public: "R01 21.52 on Decision Index Public 0.3. Archived Jev 1.14 reference 60.70."
+  wave_two_development: "At equal first-third exposure, evidence penalty R03 scored 74.74% and Brier loss R04 scored 75.09% on the six-task development panel; the matched R01 scored 72.69%."
+  corpus: "888,200 decisions and 222,225,241 reference tokens per epoch."
+  wave_two_full: "On 707 development requests, R03 scored 75.06%, R04 74.37%. R03 led by 0.69 percentage points (paired 95% interval −1.64 to +3.06). The hosted Jev scored 88.68% on the same requests."
+  matched_4b_prefix: "On 55,808 identical decisions, R07 was 1.85× as fast as R06 and cost 8.22% more at provider GPU rates, including startup. Architecture and GPU count vary together."

@@ -1,0 +1,315 @@
+{
+  "pool_sha256": "5ac7349240a4090cd6cafb3ae5a6ab54923539ced0bae02100130853174814e8",
+  "fit_and_evaluation": {
+    "fit_rows": 258111,
+    "evaluation_rows": 630089
+  },
+  "protocol": "Group-hash 1/3 fit, 2/3 diagnostic only within training data. Ties receive uniform fractional credit. Position learned by source and width; candidate-set modal answer learned by source and exact unordered option text with at least 5 fit occurrences, otherwise position. Option text length counts Unicode characters. Ambiguous marker parses are excluded only from text comparisons.",
+  "overall": {
+    "rows": 630089,
+    "parsed": 629995,
+    "ambiguous_rendering": 94,
+    "seen_five_times": 309885,
+    "position": 0.2767640550446164,
+    "uniform": 0.27726780153462577,
+    "set_or_position": 0.32513695084194943,
+    "position_on_parsed": 0.2767323338740899,
+    "uniform_on_parsed": 0.2772345682126855,
+    "longest": 0.2687762059587891,
+    "shortest": 0.2667312426389685
+  },
+  "sources": {
+    "drop": {
+      "rows": 9151,
+      "parsed": 9151,
+      "ambiguous_rendering": 0,
+      "seen_five_times": 7142,
+      "position": 0.2403016063818162,
+      "uniform": 0.25,
+      "set_or_position": 0.21932029286416763,
+      "position_on_parsed": 0.2403016063818162,
+      "uniform_on_parsed": 0.25,
+      "longest": 0.25002731941864276,
+      "shortest": 0.24999089352711906
+    },
+    "eikos": {
+      "rows": 4442,
+      "parsed": 4442,
+      "ambiguous_rendering": 0,
+      "seen_five_times": 984,
+      "position": 0.24819601058245547,
+      "uniform": 0.23394308081175016,
+      "set_or_position": 0.27648657039034985,
+      "position_on_parsed": 0.24819601058245547,
+      "uniform_on_parsed": 0.23394308081175016,
+      "longest": 0.379183550953028,
+      "shortest": 0.14785757166441604
+    },
+    "glaive": {
+      "rows": 811,
+      "parsed": 811,
+      "ambiguous_rendering": 0,
+      "seen_five_times": 0,
+      "position": 0.5043156596794082,
+      "uniform": 0.5,
+      "set_or_position": 0.5043156596794082,
+      "position_on_parsed": 0.5043156596794082,
+      "uniform_on_parsed": 0.5,
+      "longest": 0.5265104808877928,
+      "shortest": 0.47348951911220716
+    },
+    "hh": {
+      "rows": 71682,
+      "parsed": 71588,
+      "ambiguous_rendering": 94,
+      "seen_five_times": 56,
+      "position": 0.4964705225858653,
+      "uniform": 0.5,
+      "set_or_position": 0.4965636698888082,
+      "position_on_parsed": 0.49647985695926694,
+      "uniform_on_parsed": 0.5,
+      "longest": 0.560540872771973,
+      "shortest": 0.43945912722802705
+    },
+    "multi": {
+      "rows": 19286,
+      "parsed": 19286,
+      "ambiguous_rendering": 0,
+      "seen_five_times": 279,
+      "position": 0.25012962770921915,
+      "uniform": 0.25,
+      "set_or_position": 0.2554184382453593,
+      "position_on_parsed": 0.25012962770921915,
+      "uniform_on_parsed": 0.25,
+      "longest": 0.2611998340765322,
+      "shortest": 0.2335113553873277
+    },
+    "presto": {
+      "rows": 155846,
+      "parsed": 155846,
+      "ambiguous_rendering": 0,
+      "seen_five_times": 155846,
+      "position": 0.18407915506333175,
+      "uniform": 0.18352091166965426,
+      "set_or_position": 0.22458067579533642,
+      "position_on_parsed": 0.18407915506333175,
+      "uniform_on_parsed": 0.18352091166965426,
+      "longest": 0.19121119566751793,
+      "shortest": 0.16804730310691324
+    },
+    "procedural-pile": {
+      "rows": 198734,
+      "parsed": 198734,
+      "ambiguous_rendering": 0,
+      "seen_five_times": 0,
+      "position": 0.24325228697656162,
+      "uniform": 0.24241682972871004,
+      "set_or_position": 0.24325228697656162,
+      "position_on_parsed": 0.24325228697656162,
+      "uniform_on_parsed": 0.24241682972871004,
+      "longest": 0.22729557264144432,
+      "shortest": 0.2471277771627118
+    },
+    "sn92": {
+      "rows": 3582,
+      "parsed": 3582,
+      "ambiguous_rendering": 0,
+      "seen_five_times": 2224,
+      "position": 0.288107202680067,
+      "uniform": 0.2917598353318632,
+      "set_or_position": 0.3371487064954402,
+      "position_on_parsed": 0.288107202680067,
+      "uniform_on_parsed": 0.2917598353318632,
+      "longest": 0.290170539647089,
+      "shortest": 0.28176741290225377
+    },
+    "taskmaster": {
+      "rows": 36389,
+      "parsed": 36389,
+      "ambiguous_rendering": 0,
+      "seen_five_times": 13188,
+      "position": 0.250954958916156,
+      "uniform": 0.25,
+      "set_or_position": 0.3506096164591866,
+      "position_on_parsed": 0.250954958916156,
+      "uniform_on_parsed": 0.25,
+      "longest": 0.17483534401421633,
+      "shortest": 0.33529134262185656
+    },
+    "vitaminc": {
+      "rows": 62819,
+      "parsed": 62819,
+      "ambiguous_rendering": 0,
+      "seen_five_times": 62819,
+      "position": 0.3314920645027778,
+      "uniform": 0.3333333333332592,
+      "set_or_position": 0.5015679969435999,
+      "position_on_parsed": 0.3314920645027778,
+      "uniform_on_parsed": 0.3333333333332592,
+      "longest": 0.2603989238924529,
+      "shortest": 0.23803307916394723
+    },
+    "wanli": {
+      "rows": 67347,
+      "parsed": 67347,
+      "ambiguous_rendering": 0,
+      "seen_five_times": 67347,
+      "position": 0.3303042451779589,
+      "uniform": 0.33333333333318266,
+      "set_or_position": 0.4736662360609975,
+      "position_on_parsed": 0.3303042451779589,
+      "uniform_on_parsed": 0.33333333333318266,
+      "longest": 0.31230047366623603,
+      "shortest": 0.3753990526675279
+    }
+  },
+  "ordered_epoch_thirds": [
+    {
+      "end_row": 296072,
+      "sources": {
+        "presto": {
+          "rows": 78115,
+          "reference_tokens": 11143054
+        },
+        "wanli": {
+          "rows": 33526,
+          "reference_tokens": 2589369
+        },
+        "hh": {
+          "rows": 35910,
+          "reference_tokens": 11876031
+        },
+        "vitaminc": {
+          "rows": 31620,
+          "reference_tokens": 3210583
+        },
+        "taskmaster": {
+          "rows": 18160,
+          "reference_tokens": 2879767
+        },
+        "procedural-pile": {
+          "rows": 80230,
+          "reference_tokens": 28748516
+        },
+        "eikos": {
+          "rows": 2172,
+          "reference_tokens": 1093835
+        },
+        "sn92": {
+          "rows": 1771,
+          "reference_tokens": 1152438
+        },
+        "drop": {
+          "rows": 4596,
+          "reference_tokens": 1722253
+        },
+        "glaive": {
+          "rows": 392,
+          "reference_tokens": 144880
+        },
+        "multi": {
+          "rows": 9580,
+          "reference_tokens": 9432357
+        }
+      }
+    },
+    {
+      "end_row": 592136,
+      "sources": {
+        "procedural-pile": {
+          "rows": 80407,
+          "reference_tokens": 28970660
+        },
+        "presto": {
+          "rows": 77700,
+          "reference_tokens": 11094384
+        },
+        "taskmaster": {
+          "rows": 18092,
+          "reference_tokens": 2858373
+        },
+        "hh": {
+          "rows": 35946,
+          "reference_tokens": 11905771
+        },
+        "eikos": {
+          "rows": 2203,
+          "reference_tokens": 1087391
+        },
+        "vitaminc": {
+          "rows": 31191,
+          "reference_tokens": 3173572
+        },
+        "drop": {
+          "rows": 4521,
+          "reference_tokens": 1691101
+        },
+        "multi": {
+          "rows": 9597,
+          "reference_tokens": 9483936
+        },
+        "glaive": {
+          "rows": 428,
+          "reference_tokens": 157041
+        },
+        "sn92": {
+          "rows": 1748,
+          "reference_tokens": 1150665
+        },
+        "wanli": {
+          "rows": 34231,
+          "reference_tokens": 2642565
+        }
+      }
+    },
+    {
+      "end_row": 888200,
+      "sources": {
+        "wanli": {
+          "rows": 33599,
+          "reference_tokens": 2594750
+        },
+        "vitaminc": {
+          "rows": 31379,
+          "reference_tokens": 3185803
+        },
+        "presto": {
+          "rows": 77818,
+          "reference_tokens": 11117460
+        },
+        "hh": {
+          "rows": 35815,
+          "reference_tokens": 11756214
+        },
+        "taskmaster": {
+          "rows": 18279,
+          "reference_tokens": 2898760
+        },
+        "procedural-pile": {
+          "rows": 80570,
+          "reference_tokens": 28780814
+        },
+        "eikos": {
+          "rows": 2211,
+          "reference_tokens": 1135176
+        },
+        "sn92": {
+          "rows": 1789,
+          "reference_tokens": 1236142
+        },
+        "drop": {
+          "rows": 4432,
+          "reference_tokens": 1666825
+        },
+        "glaive": {
+          "rows": 396,
+          "reference_tokens": 148544
+        },
+        "multi": {
+          "rows": 9776,
+          "reference_tokens": 9496211
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,362 @@
+{
+  "schema": 1,
+  "primary": "R03-C2",
+  "companion": "R07-C5 B",
+  "cloud_compute_usd_for_release_validation": 0,
+  "models": {
+    "R03-C2": {
+      "base_model": "Qwen/Qwen3.5-2B",
+      "base_revision": "15852e8c16360a2fea060d615a32b45270f8a8fc",
+      "weights_sha256": {
+        "adapter_config.json": "35299e804d438108be5fabbac146c461cfc1f6893b13ca7890009a6477124eee",
+        "adapter_model.safetensors": "0b845bc56549fbeaf32725d8d29fe208a0d4fb6463cbebae964591598411382d"
+      },
+      "archive_sha256": "295a2cf09bb55e6f2f028d127d3b5157570fd1ed3c7b0617c9e4a12318c9af38",
+      "native_tokens": 268803035,
+      "public_03_full_score": null,
+      "rtx_15_slices": {
+        "macro_pct": 67.55931,
+        "nadia_small_macro_pct": 53.262,
+        "requests": 934,
+        "fields": 1237
+      },
+      "judge_replay": {
+        "hardware": "Apple M4, 16 GB unified memory",
+        "runtime": "MLX BF16 weights, CPU label scoring",
+        "panel_sha256": "655435464f6195d0015a1a0d779173af2b4c4f0dff89b4bd8636af58d1944c91",
+        "repeats_completed": 3,
+        "pairs": [
+          {
+            "seed": 3408,
+            "base": {
+              "accuracy": 0.6577462536549707,
+              "reserve_requests": 1184,
+              "reserve_fields": 1392,
+              "calibration_requests": 477,
+              "scored_fields": 1956,
+              "input_tokens": 445526,
+              "cli_wall_seconds": 911.4507942499986,
+              "inference_seconds": 897.3778152910018,
+              "report_sha256": "32a2413fa36d78e10e14e72a5ed6fdb3553a8b86fe2848833f25762ce87b8c5f",
+              "singleton_fallback_fields": 47,
+              "parity_batches": 267,
+              "maximum_batch_to_singleton_delta": 0.06028285622596741,
+              "by_task": {
+                "abstention": 0.453125,
+                "belebele": 0.5390625,
+                "mquake": 0.9791666666666666,
+                "qasc": 0.8984375,
+                "s1arena": 0.5493421052631579,
+                "squad": 0.52734375
+              },
+              "raw_prediction_digest": "088865a9a99690ccea4d5d2381050d0b9c0fec5431b3acf41070ebccccd085b5",
+              "sorted_uid_sha256": "42a082c3f5f7a57b5f198bd661d6fd283df86aa8e903b24afafa4d4c74d5239e",
+              "reserve_choices_sha256": "247b7c7a25bc06b68a53d92c7507bcaad770964d01839653333faf656e1fe877"
+            },
+            "c2": {
+              "accuracy": 0.7476813779239766,
+              "reserve_requests": 1184,
+              "reserve_fields": 1392,
+              "calibration_requests": 477,
+              "scored_fields": 1956,
+              "input_tokens": 445526,
+              "cli_wall_seconds": 952.7502585830007,
+              "inference_seconds": 939.9941290419956,
+              "report_sha256": "b86b44f24015d66ca1ce8ca99702ef39b883ad6e31e3c73ed4e5feaf7175bdc3",
+              "singleton_fallback_fields": 26,
+              "parity_batches": 267,
+              "maximum_batch_to_singleton_delta": 0.07794758677482605,
+              "by_task": {
+                "abstention": 0.59375,
+                "belebele": 0.6223958333333334,
+                "mquake": 1.0,
+                "qasc": 0.984375,
+                "s1arena": 0.5394736842105263,
+                "squad": 0.74609375
+              },
+              "raw_prediction_digest": "a55913aef93699ef244783d57a8e12aab19137f21f09d7f600ac8ba9c5ed7ac0",
+              "sorted_uid_sha256": "42a082c3f5f7a57b5f198bd661d6fd283df86aa8e903b24afafa4d4c74d5239e",
+              "reserve_choices_sha256": "cd4f62ea7185749aa36cdbf2547134574556094968a6fc101b16969a374111ae"
+            }
+          },
+          {
+            "seed": 3409,
+            "base": {
+              "accuracy": 0.6577462536549707,
+              "reserve_requests": 1184,
+              "reserve_fields": 1392,
+              "calibration_requests": 477,
+              "scored_fields": 1956,
+              "input_tokens": 445526,
+              "cli_wall_seconds": 952.9780954160015,
+              "inference_seconds": 938.7439560420025,
+              "report_sha256": "32a2413fa36d78e10e14e72a5ed6fdb3553a8b86fe2848833f25762ce87b8c5f",
+              "singleton_fallback_fields": 47,
+              "parity_batches": 267,
+              "maximum_batch_to_singleton_delta": 0.06028285622596741,
+              "by_task": {
+                "abstention": 0.453125,
+                "belebele": 0.5390625,
+                "mquake": 0.9791666666666666,
+                "qasc": 0.8984375,
+                "s1arena": 0.5493421052631579,
+                "squad": 0.52734375
+              },
+              "raw_prediction_digest": "ad4f74f094397fcfc89940e84b37abe5c1356e55d3bdd69ceb5951ebfa5f4d0d",
+              "sorted_uid_sha256": "42a082c3f5f7a57b5f198bd661d6fd283df86aa8e903b24afafa4d4c74d5239e",
+              "reserve_choices_sha256": "247b7c7a25bc06b68a53d92c7507bcaad770964d01839653333faf656e1fe877"
+            },
+            "c2": {
+              "accuracy": 0.7476813779239766,
+              "reserve_requests": 1184,
+              "reserve_fields": 1392,
+              "calibration_requests": 477,
+              "scored_fields": 1956,
+              "input_tokens": 445526,
+              "cli_wall_seconds": 971.492141540999,
+              "inference_seconds": 958.3191407920021,
+              "report_sha256": "b86b44f24015d66ca1ce8ca99702ef39b883ad6e31e3c73ed4e5feaf7175bdc3",
+              "singleton_fallback_fields": 26,
+              "parity_batches": 267,
+              "maximum_batch_to_singleton_delta": 0.07794758677482605,
+              "by_task": {
+                "abstention": 0.59375,
+                "belebele": 0.6223958333333334,
+                "mquake": 1.0,
+                "qasc": 0.984375,
+                "s1arena": 0.5394736842105263,
+                "squad": 0.74609375
+              },
+              "raw_prediction_digest": "695fa8e4ad3c8907af384e15ffb51e8d65482a95d59c83f4049f2fed17afcf34",
+              "sorted_uid_sha256": "42a082c3f5f7a57b5f198bd661d6fd283df86aa8e903b24afafa4d4c74d5239e",
+              "reserve_choices_sha256": "cd4f62ea7185749aa36cdbf2547134574556094968a6fc101b16969a374111ae"
+            }
+          },
+          {
+            "seed": 3410,
+            "base": {
+              "accuracy": 0.6577462536549707,
+              "reserve_requests": 1184,
+              "reserve_fields": 1392,
+              "calibration_requests": 477,
+              "scored_fields": 1956,
+              "input_tokens": 445526,
+              "cli_wall_seconds": 864.0718257499975,
+              "inference_seconds": 845.7340498330013,
+              "report_sha256": "32a2413fa36d78e10e14e72a5ed6fdb3553a8b86fe2848833f25762ce87b8c5f",
+              "singleton_fallback_fields": 47,
+              "parity_batches": 267,
+              "maximum_batch_to_singleton_delta": 0.06028285622596741,
+              "by_task": {
+                "abstention": 0.453125,
+                "belebele": 0.5390625,
+                "mquake": 0.9791666666666666,
+                "qasc": 0.8984375,
+                "s1arena": 0.5493421052631579,
+                "squad": 0.52734375
+              },
+              "raw_prediction_digest": "5ace4249f8328f0c3282e83cdabb842b2f294fdacaa2ffc425e8d0dd4eaf245f",
+              "sorted_uid_sha256": "42a082c3f5f7a57b5f198bd661d6fd283df86aa8e903b24afafa4d4c74d5239e",
+              "reserve_choices_sha256": "247b7c7a25bc06b68a53d92c7507bcaad770964d01839653333faf656e1fe877"
+            },
+            "c2": {
+              "accuracy": 0.7476813779239766,
+              "reserve_requests": 1184,
+              "reserve_fields": 1392,
+              "calibration_requests": 477,
+              "scored_fields": 1956,
+              "input_tokens": 445526,
+              "cli_wall_seconds": 946.040994791998,
+              "inference_seconds": 932.0965164589943,
+              "report_sha256": "b86b44f24015d66ca1ce8ca99702ef39b883ad6e31e3c73ed4e5feaf7175bdc3",
+              "singleton_fallback_fields": 26,
+              "parity_batches": 267,
+              "maximum_batch_to_singleton_delta": 0.07794758677482605,
+              "by_task": {
+                "abstention": 0.59375,
+                "belebele": 0.6223958333333334,
+                "mquake": 1.0,
+                "qasc": 0.984375,
+                "s1arena": 0.5394736842105263,
+                "squad": 0.74609375
+              },
+              "raw_prediction_digest": "f9a75eb58197096a1c9098cf0b4e7bb5634a9304ef7e0ed759e6c075092c2cee",
+              "sorted_uid_sha256": "42a082c3f5f7a57b5f198bd661d6fd283df86aa8e903b24afafa4d4c74d5239e",
+              "reserve_choices_sha256": "cd4f62ea7185749aa36cdbf2547134574556094968a6fc101b16969a374111ae"
+            }
+          }
+        ],
+        "mean_accuracy": {
+          "base": 0.6577462536549707,
+          "c2": 0.7476813779239766
+        },
+        "independent_check": "Recomputed equal-task macro from raw logits for all 1,392 reserve fields and all six invocations. reserve_choices_sha256 hashes the sorted field-ID/argmax pairs and excludes timings."
+      },
+      "hub": "betitanx/Colibri-2B",
+      "hub_revision": "1df73572bc325edf2d50c604f0e575ba05d39d55"
+    },
+    "R07-C5 B": {
+      "base_model": "Qwen/Qwen3.5-4B",
+      "base_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+      "weights_sha256": {
+        "adapter_config.json": "3e0aca110bf710d442e06a05381df9a7a38d32c89cbb42fed3f553f299a0cc44",
+        "adapter_model.safetensors": "7f1a3169eb2f2ad0ca282554076e3b71219e280752dfc92243e70800747232a8",
+        "joint_head_config.json": "da72a7f5fe36a0be5b92c63eb51fc5ef789e9469f9373e94b3b4147694543557",
+        "colibri_config.json": "fe734b144938eb968693972ba39144a641c616dc8eb3f35098e09bd9e89239f1",
+        "joint_head.safetensors": "abd84145716459fe55e656ae115c8ec1d909af277578000628a11e23de7d78c7"
+      },
+      "archive_sha256": "a0cbb5a8f8c062464b7f38b106f971f31979ecede9b2d58761b2fc3f623ec80b",
+      "native_tokens": 514173719,
+      "public_03_full_score": null,
+      "last_training_stage": {
+        "rows": 3072,
+        "updates": 48,
+        "native_tokens": 1174608,
+        "pool_sha256": "7b0c8b6ee83dfa7da80edfd7d814f96c32a7cc3a3b5c7674086dc402dcdf65c0",
+        "parent_state_sha256": "7fbb858f666073fb351982619e2f7959f2753ea941a8061bb7cde55955b53fa8",
+        "recipe_sha256": "44bfbb2785a682414de6bee69722b2fd8cfa00af08679610ad107c7908c430d1"
+      },
+      "evaluation_device": "Apple M4. MLX BF16 backbone and PyTorch decision head.",
+      "development_pairs": {
+        "C5": 42,
+        "A": 120,
+        "B": 134
+      },
+      "development_pairs_per_arm": 192,
+      "transfer": {
+        "en": {
+          "winner": {
+            "items": 192,
+            "hits": 161,
+            "answerable": 176,
+            "false_none": 2,
+            "pairs": 96,
+            "both": 68
+          },
+          "Nadia": {
+            "items": 192,
+            "hits": 74,
+            "answerable": 176,
+            "false_none": 2,
+            "pairs": 96,
+            "both": 4
+          },
+          "difference": {
+            "worlds": 48,
+            "delta": 66.66666666666666,
+            "ci95": [
+              53.125,
+              79.19270833333294
+            ]
+          }
+        },
+        "pt-BR": {
+          "winner": {
+            "items": 192,
+            "hits": 168,
+            "answerable": 176,
+            "false_none": 0,
+            "pairs": 96,
+            "both": 72
+          },
+          "Nadia": {
+            "items": 192,
+            "hits": 101,
+            "answerable": 176,
+            "false_none": 18,
+            "pairs": 96,
+            "both": 26
+          },
+          "difference": {
+            "worlds": 48,
+            "delta": 47.91666666666667,
+            "ci95": [
+              29.166666666666668,
+              64.58333333333334
+            ]
+          }
+        },
+        "total": {
+          "winner": {
+            "items": 384,
+            "hits": 329,
+            "answerable": 352,
+            "false_none": 2,
+            "pairs": 192,
+            "both": 140
+          },
+          "Nadia": {
+            "items": 384,
+            "hits": 175,
+            "answerable": 352,
+            "false_none": 20,
+            "pairs": 192,
+            "both": 30
+          },
+          "difference": {
+            "worlds": 48,
+            "delta": 57.291666666666664,
+            "ci95": [
+              44.27083333333333,
+              69.79166666666666
+            ]
+          }
+        }
+      },
+      "transfer_by_kind": {
+        "priority": {
+          "pairs": 32,
+          "winner": 32,
+          "Nadia": 6
+        },
+        "validity": {
+          "pairs": 32,
+          "winner": 20,
+          "Nadia": 4
+        },
+        "withdrawal": {
+          "pairs": 32,
+          "winner": 28,
+          "Nadia": 6
+        },
+        "original": {
+          "pairs": 32,
+          "winner": 30,
+          "Nadia": 4
+        },
+        "tie": {
+          "pairs": 32,
+          "winner": 0,
+          "Nadia": 2
+        },
+        "absence": {
+          "pairs": 32,
+          "winner": 30,
+          "Nadia": 8
+        }
+      },
+      "retention": {
+        "benchmarks": 15,
+        "macro_pct": {
+          "hit": 75.21685020140006,
+          "nadia": 73.94365629753476
+        },
+        "wins": 7,
+        "ties": 1,
+        "losses": 7,
+        "difference_pp": 1.2731939038653033,
+        "paired_ci95_pp": [
+          -1.8176805448546332,
+          4.288383387826907
+        ],
+        "total": {
+          "n": 1237,
+          "hit": 986,
+          "nadia": 993
+        }
+      },
+      "hub": "betitanx/Colibri-4B",
+      "hub_revision": "cc4985f882ea1e9617206a2ee6c877aea857405c"
+    }
+  }
+}

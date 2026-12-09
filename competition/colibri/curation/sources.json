@@ -1,0 +1,112 @@
+{
+  "procedural-pile": {
+    "distribution": "https://huggingface.co/datasets/reasoning-core/procedural-pile",
+    "selection": "Train, opções verificáveis, nível ≥1, até 12M por tarefa, sem corpus externo",
+    "license_and_revision": [
+      [
+        "CC-BY-4.0",
+        "0e3216537b0cb7df8709c6cae34bfceae6450068"
+      ]
+    ]
+  },
+  "presto": {
+    "distribution": "https://github.com/google-research-datasets/presto",
+    "selection": "Treino v1, ações anotadas, um pedido normalizado por grupo",
+    "license_and_revision": [
+      [
+        "CC-BY-4.0",
+        "sha256:1fc671692cceb31fbda17e351e47f2cc52ee8779042f92dc26674cc0cca2167f"
+      ]
+    ]
+  },
+  "hh": {
+    "distribution": "https://huggingface.co/datasets/Anthropic/hh-rlhf",
+    "selection": "Três partições helpful de treino, pares com prefixo compartilhado, sem harmless",
+    "license_and_revision": [
+      [
+        "MIT",
+        "09be8c5bbc57cb3887f3a9732ad6aa7ec602a1fa"
+      ]
+    ]
+  },
+  "multi": {
+    "distribution": "https://huggingface.co/datasets/coastalcph/multi_eurlex",
+    "selection": "Treino, ato CELEX original, texto completo em EN ou PT-PT, até 28M, exclusões de terceiros a verificar",
+    "license_and_revision": [
+      [
+        "CC-BY-4.0",
+        "d0318b7f68f43f7d77797437ce172d899254cd0f"
+      ]
+    ]
+  },
+  "vitaminc": {
+    "distribution": "https://huggingface.co/datasets/tals/vitaminc",
+    "selection": "Treino, página e revisão de Wikipédia com até seis casos, sem linhas FEVER",
+    "license_and_revision": [
+      [
+        "CC-BY-SA-3.0",
+        "be6febb761b0b2807687e61e0b5282e459df2fa0"
+      ]
+    ]
+  },
+  "taskmaster": {
+    "distribution": "https://github.com/google-research-datasets/Taskmaster",
+    "selection": "TM1 self-train, TM2 e TM3 com reserva de episódios, até duas categorias novas por diálogo",
+    "license_and_revision": [
+      [
+        "CC-BY-4.0",
+        "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+      ]
+    ]
+  },
+  "wanli": {
+    "distribution": "https://huggingface.co/datasets/alisawuffles/WANLI",
+    "selection": "Treino, até três hipóteses por premissa",
+    "license_and_revision": [
+      [
+        "CC-BY-4.0",
+        "61c95318fd71c55b6ba355d76253254615f387ec"
+      ]
+    ]
+  },
+  "drop": {
+    "distribution": "https://huggingface.co/datasets/ucinlp/drop",
+    "selection": "Treino, até três perguntas por passagem, quartetos de opções compartilhadas",
+    "license_and_revision": [
+      [
+        "CC-BY-SA-4.0",
+        "95cda593fae71b60b5b19f82de3fcf3298c1239c"
+      ]
+    ]
+  },
+  "sn92": {
+    "distribution": "https://huggingface.co/datasets/decisionmodels/sn92-generalist-train-v1/blob/main/LICENCES.md",
+    "selection": "Autoria por código, gabarito computado e idiomas verificados, sem derivações sem trilha",
+    "license_and_revision": [
+      [
+        "CC-BY-4.0",
+        "2241ec2c5e9812178c3127165d830a3bc8006685"
+      ]
+    ]
+  },
+  "eikos": {
+    "distribution": "https://huggingface.co/datasets/caiovicentino1/eikos-decisions",
+    "selection": "Somente casos originais de treino, excluir GSM8K e TAT-QA",
+    "license_and_revision": [
+      [
+        "CC-BY-4.0",
+        "cebb4a26687cb14742fd07c0ebe17387ee51d369"
+      ]
+    ]
+  },
+  "glaive": {
+    "distribution": "https://huggingface.co/datasets/glaiveai/glaive-function-calling-v2",
+    "selection": "Original v2, catálogo com alternativas reais, grupo por assinatura de catálogo",
+    "license_and_revision": [
+      [
+        "Apache-2.0",
+        "e7f4b6456019f5d8bcb991ef0dd67d8ff23221ac"
+      ]
+    ]
+  }
+}

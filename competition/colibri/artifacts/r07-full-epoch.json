@@ -1,0 +1,61 @@
+{
+  "scope": "Official HF training only. Timings include initialization, checkpoints and export. Quality is evaluated separately.",
+  "run": "R07",
+  "release": "5aa0de992c20c7a8",
+  "hardware": "rtx-pro-6000x2",
+  "gpus": 2,
+  "job": "https://huggingface.co/jobs/betitanx/6b135c31dccc34da945019a7",
+  "provider_stage": "COMPLETED",
+  "started_utc": "2026-12-05T00:35:03.608000+00:00",
+  "finished_utc": "2026-12-05T09:23:07.906000+00:00",
+  "duration_s": 31684,
+  "model": {
+    "run": "R07",
+    "base": "Qwen/Qwen3.5-4B",
+    "revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
+  },
+  "trainables": {
+    "adapter_model.safetensors": {
+      "tensors": 400,
+      "parameters": 30474240
+    },
+    "joint_head.safetensors": {
+      "tensors": 123,
+      "parameters": 32308740
+    },
+    "state_option_bilinear": {
+      "shape": [
+        512,
+        512
+      ],
+      "zero_at_initialization": true,
+      "frobenius_norm": 1.0327905918970353,
+      "top_1_fraction_squared_norm": 0.8647140308431657,
+      "top_16_fraction_squared_norm": 0.9743308173468034
+    }
+  },
+  "seed": 3407,
+  "step": 13879,
+  "decisions": 888200,
+  "reference_tokens": 222225241,
+  "native_input_tokens": 364567278,
+  "reference_tokens_per_s": 7013.800056811008,
+  "native_tokens_per_s": 11506.352670117409,
+  "decisions_per_s": 28.033076631738417,
+  "node_minutes": 529,
+  "gross_usd": 48.491843,
+  "restored_from_step": 0,
+  "pool_sha256": "5ac7349240a4090cd6cafb3ae5a6ab54923539ced0bae02100130853174814e8",
+  "encoded_sha256": "ee6962c8cf5e446fecb92af4a2d4400a740f8d05e5d3941a8b28b42aa3e424b2",
+  "ordered_ids_sha256": "24fae717e92720cfad66ee085d99faac9e38936273cfb63f7fa56c6457b75bf1",
+  "recipe_sha256": "b92171015d850afcb058c124186c29a9eae30c145768e07c5f6f5f905c8fa6b5",
+  "checkpoint_sha256": "5e7c6dca7a381b9083334d9b590243f179dab19d9611ca7f7a59f6019dd56769",
+  "trainable_and_optimizer_sha256": "b074334bab17a39a7f3b137b1eb85740e5daa2373ec07b80c3c6f77489073bbc",
+  "exported_files_sha256": {
+    "adapter_model.safetensors": "9a488faf069af9e78773ca15d484a8ec41dd95aee5bebfd356e7bd76852dc53f",
+    "joint_head.safetensors": "1774d04455506fd58bdefaeec51cdb9a80db885f3195feb0d57009e49ea0c6ee",
+    "adapter_config.json": "3e0aca110bf710d442e06a05381df9a7a38d32c89cbb42fed3f553f299a0cc44",
+    "joint_head_config.json": "da72a7f5fe36a0be5b92c63eb51fc5ef789e9469f9373e94b3b4147694543557",
+    "colibri_config.json": "fe734b144938eb968693972ba39144a641c616dc8eb3f35098e09bd9e89239f1"
+  }
+}

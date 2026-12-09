@@ -1,0 +1,188 @@
+{
+  "edition": "2026-12-04.7",
+  "pool": {
+    "sha256": "5ac7349240a4090cd6cafb3ae5a6ab54923539ced0bae02100130853174814e8",
+    "ordered_ids_sha256": "24fae717e92720cfad66ee085d99faac9e38936273cfb63f7fa56c6457b75bf1",
+    "rows": 888200,
+    "reference_tokens": 222225241
+  },
+  "arms": {
+    "R01": {
+      "family": "Colibri-2B",
+      "provider": "Modal / SkyPilot",
+      "hypothesis": "LoRA · controle",
+      "wave": 1
+    },
+    "R02": {
+      "family": "Colibri-2B",
+      "provider": "Modal / SkyPilot",
+      "hypothesis": "Residual nos 26 códigos",
+      "wave": 1
+    },
+    "R03": {
+      "family": "Colibri-2B",
+      "provider": "Modal / SkyPilot",
+      "hypothesis": "Penalidade de evidência",
+      "wave": 2
+    },
+    "R04": {
+      "family": "Colibri-2B",
+      "provider": "Modal / SkyPilot",
+      "hypothesis": "NLL + Brier",
+      "wave": 2
+    },
+    "R05": {
+      "family": "Colibri-2B",
+      "provider": "Modal / SkyPilot",
+      "hypothesis": "LoRA+ · taxas A/B",
+      "wave": 3
+    },
+    "R06": {
+      "family": "Colibri-4B",
+      "provider": "Hugging Face Jobs",
+      "hypothesis": "Clef + LoRA+",
+      "wave": 3
+    },
+    "R07": {
+      "family": "Colibri-4B",
+      "provider": "Hugging Face Jobs",
+      "hypothesis": "Clef + residual bilinear",
+      "wave": 3
+    }
+  },
+  "peers_2b": {
+    "qwen-panel": "Qwen3.5-2B",
+    "josev": "Josev-2B",
+    "concord": "Concord-2B",
+    "jev-style": "Jev-Style-2B v4",
+    "jev-official": "Jev 1.14 · API oficial"
+  },
+  "peers_4b": {
+    "artinos/Nadia-1.5-Large": "dc7522d0e1537fce32a5d536a2d3f5888398e202",
+    "rycerzes/Qwen3.5-4B-Decision": "56cb98b613748a1999d6336598e049f81d2a8bf0",
+    "vllm-sr/Decision-2.0-Nox-4B": "ae269ecf34a0b3a89026bc1afd9c995279212fad",
+    "Qwen/Qwen3.5-4B": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
+  },
+  "external_reference": "Jev 1.14 · API oficial",
+  "panels": [
+    {
+      "id": 1,
+      "label": "R01 e R02",
+      "candidates": [
+        "R01",
+        "R02"
+      ],
+      "winners": 1,
+      "split": "dev"
+    },
+    {
+      "id": 2,
+      "label": "R03 e R04",
+      "candidates": [
+        "R03",
+        "R04"
+      ],
+      "winners": 1,
+      "split": "dev"
+    },
+    {
+      "id": 3,
+      "label": "Final por porte",
+      "candidates": [
+        "R01",
+        "R02",
+        "R03",
+        "R04",
+        "R05",
+        "R06",
+        "R07"
+      ],
+      "winners": 2,
+      "split": "reserve"
+    }
+  ],
+  "public": [
+    {
+      "id": "DI-01",
+      "family": "Colibri-2B",
+      "stage": "Primeira onda",
+      "run": "R01"
+    },
+    {
+      "id": "DI-02",
+      "family": "Colibri-2B",
+      "stage": "Final 2B",
+      "run": null
+    },
+    {
+      "id": "DI-03",
+      "family": "Colibri-4B",
+      "stage": "Final 4B",
+      "run": null
+    }
+  ],
+  "selection": "Checkpoints de passagem completa. Maior acurácia macro em DEV, menor risco a 50% de cobertura, menor Brier macro e menor ID como desempate determinístico. A primeira seleção histórica mantém seu recibo.",
+  "public_kit": "25c6ec7b6b5f44a216c63c3a700de3a9c6d6699d",
+  "budget": {
+    "modal_train_usd": 180,
+    "modal_eval_usd": 20,
+    "hf_credit_at_check_usd": 148.487511,
+    "hf_eval_reserve_usd": 15
+  },
+  "hf": {
+    "base_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+    "seed": 3407,
+    "job_labels": {
+      "project": "colibri-decision",
+      "run": "R06 ou R07"
+    },
+    "hourly_usd": [
+      2.75,
+      5.5
+    ],
+    "gpu_count": [
+      1,
+      2
+    ],
+    "choose_two_if": "same global batch, at least 2x end-to-end throughput, fits combined credit including evaluation and pilots"
+  },
+  "four_b": {
+    "initialization": "Fresh Qwen and freshly initialized Clef head. R06/R07 share initial common parameter values.",
+    "global_batch": 64,
+    "tail_examples": 8,
+    "updates": 13879,
+    "lora_rank": 16,
+    "lora_alpha": 32,
+    "dropout": 0,
+    "lr_a": 1.25e-05,
+    "lr_b": 5e-05,
+    "lr_head": 0.0001,
+    "precision": "BF16",
+    "schedule": "cosine, 694 warmup updates",
+    "architecture_r07": "zero-initialized 512 by 512 bilinear state-option residual, scaled by sqrt(512)",
+    "native_epoch": {
+      "format": "Nadia-1.5 Large public choice contract (pergunta_clef and codificar_cabecalho)",
+      "rows": 888200,
+      "reference_tokens": 222225241,
+      "native_input_tokens": 364567278,
+      "encoded_file_sha256": "ee6962c8cf5e446fecb92af4a2d4400a740f8d05e5d3941a8b28b42aa3e424b2",
+      "native_contract_sha256": "b0a873127a9109a97125bf71622269ad07dbd3ec0ce8863f1528aca489ea0585",
+      "sequences_truncated": 0,
+      "ordered_ids_sha256": "24fae717e92720cfad66ee085d99faac9e38936273cfb63f7fa56c6457b75bf1",
+      "hf_bucket": "betitanx/colibri-halo-piloto",
+      "hf_object": "official/clef-4b/ee6962c8cf5e446fecb92af4a2d4400a740f8d05e5d3941a8b28b42aa3e424b2/train.parquet"
+    },
+    "target_native_tokens_s_at_initial_budget": {
+      "one_gpu_before_overhead": 4172.51,
+      "two_gpus_before_overhead": 8345.02
+    }
+  },
+  "requires": {
+    "wave2": "panel-1",
+    "wave3": "panel-2",
+    "hf_full_training": "panel-2 plus 4B data, restore, capacity and credit preflight",
+    "panel-3": "R01 through R07 complete and both family winners locked on DEV",
+    "DI-02": "panel-3",
+    "DI-03": "panel-3"
+  }
+}

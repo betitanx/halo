@@ -1,0 +1,62 @@
+{
+  "drop.json": {
+    "sha256": "0a37c22e90fc7068db679bdcf770b5d673abc2504c000ff73fe0cfef8bc4d492",
+    "bytes": 791
+  },
+  "eikos.json": {
+    "sha256": "76d4f869c8009407022c3f484392ccf85e68428564fcc49ecf348bac5c549137",
+    "bytes": 2353
+  },
+  "glaive.json": {
+    "sha256": "88bdd3000bcb1e4b58035f3061f3627b11acd8e4ff9cce45ae0342c9587f7f1b",
+    "bytes": 575
+  },
+  "hh.json": {
+    "sha256": "0747b3bb17801914a0f0ac19729b1f95a60ba13864c3c8b54e5e0514ad156cce",
+    "bytes": 810
+  },
+  "multi.json": {
+    "sha256": "d30e5b56eaa1dc5621e54127bbd577c8ea83dbc47b1cb1f4742de9a2554e4fc7",
+    "bytes": 19189
+  },
+  "multi-tree.json": {
+    "sha256": "9ad971c37df270a485436feb857a23ce88e1543207e4f984b74dbb829fc0eb8f",
+    "bytes": 396
+  },
+  "pile.json": {
+    "sha256": "067b335b61fd3ef1662e8315b6932ec43e3a382316ff4dd156e8e556dde28481",
+    "bytes": 6222
+  },
+  "pile-files.json": {
+    "sha256": "4b1591b3d5e86f62a0df687ff99497fd6e56b5b27b6fad893608f39149ac2c2d",
+    "bytes": 25457
+  },
+  "sn92.json": {
+    "sha256": "1f88c40036e9ba480f3fa1c3bc0ad0f5122dacbbd6b246f976bd1bb9672d5118",
+    "bytes": 2279
+  },
+  "taskmaster-tree.json": {
+    "sha256": "854c8cbeaee41bdddfb78acebc685af9e0076ed5c764f0270ed8f46c83a18a43",
+    "bytes": 44445
+  },
+  "tm1-train.csv": {
+    "sha256": "88e48f53524ed123dfc57733ccc23f80e176d1e057d7ea46a62a01ddce02626e",
+    "bytes": 259056
+  },
+  "vitaminc.json": {
+    "sha256": "1bf5ab04423ff35e8786e16bd15850b0b71f8fe3cd2312acb893d1eb5875b4a4",
+    "bytes": 1101
+  },
+  "wanli.json": {
+    "sha256": "10a797f90abbd5316bdf3c2e6b9bac877db5c4a1e560570e0ae57aceeb4e5715",
+    "bytes": 818
+  },
+  "eurovoc.json": {
+    "sha256": "5d42e52c09bc8eb2166edf40f19097eed7e5040e9f132818d1b09ff62f492804",
+    "bytes": 8749497
+  },
+  "s1arena-parquet.json": {
+    "sha256": "c090e5da6a15d1b8be69009ad1c479a94f7c2d8b804de7680cb88674f25a13ce",
+    "bytes": 3778
+  }
+}

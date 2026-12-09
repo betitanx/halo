@@ -1,0 +1,46 @@
+{
+  "eng_Latn.jsonl": {
+    "sha256": "15af884c2b5994fdc71199e79d553a1864b08ce1b31894aa87f6be925a064a31",
+    "url": "https://huggingface.co/datasets/facebook/belebele/resolve/c8e56b6fb6e58e7000e648ffb8828375ac7c059b/data/eng_Latn.jsonl"
+  },
+  "por_Latn.jsonl": {
+    "sha256": "da63cd6215d550f0ad3df5562567096e8e7731a04322f90e801c554b1c43b431",
+    "url": "https://huggingface.co/datasets/facebook/belebele/resolve/c8e56b6fb6e58e7000e648ffb8828375ac7c059b/data/por_Latn.jsonl"
+  },
+  "qasc.parquet": {
+    "sha256": "d1ae34ae13c5fce2c55305372c203c6cdb789728d0d7e5ea2956d55bc33f40ae",
+    "url": "https://huggingface.co/datasets/allenai/qasc/resolve/a34ba204eb9a33b919c10cc08f4f1c8dae5ec070/data/validation-00000-of-00001.parquet"
+  },
+  "mquake.json": {
+    "sha256": "f82091cbb668cef8f2537f79f1768af1840184450b347ff8c344336090ddc71e",
+    "url": "https://raw.githubusercontent.com/princeton-nlp/MQuAKE/fb43dadc2d8cd19d08ce81c63d957b59deb3f3cd/datasets/MQuAKE-CF-3k-v2.json"
+  },
+  "falseqa.csv": {
+    "sha256": "8983aa5054982b88be37cbc7ce3fd9c9faeb56fd1481da01f51a806dac110624",
+    "url": "https://raw.githubusercontent.com/thunlp/FalseQA/9a9729974d8c5cfbfc6929e5b830111c0ed7c0c7/dataset/test.csv"
+  },
+  "disambiguation_qa.json": {
+    "sha256": "cf06df9ebf911b883671cb1b35d3fbd1a1c306b19b9e9a012407e596c85fe8c6",
+    "url": "https://raw.githubusercontent.com/suzgunmirac/BIG-Bench-Hard/9ee07bd481feebf959a6b59d61ea57bdcf30964d/bbh/disambiguation_qa.json"
+  },
+  "squad-train-v2.json": {
+    "sha256": "68dcfbb971bd3e96d5b46c7177b16c1a4e7d4bdef19fb204502738552dede002",
+    "url": "https://rajpurkar.github.io/SQuAD-explorer/dataset/train-v2.0.json"
+  },
+  "s1arena-route-0000.parquet": {
+    "sha256": "6f7f065c1474e6dfd31f55c026566f832250ea648b1dc06f8b795d6a6f32b093",
+    "url": "https://huggingface.co/datasets/C-Tianyu/S1-Arena/resolve/9fbe29bd8cf2804a7bdb789aa6d380ee1f40143c/route/test/0000.parquet"
+  },
+  "s1arena-safety-0000.parquet": {
+    "sha256": "cdb00936dcb5aabf3262dec9f3fa9e70a2001c211a0d882b5ffb6ef49211650d",
+    "url": "https://huggingface.co/datasets/C-Tianyu/S1-Arena/resolve/9fbe29bd8cf2804a7bdb789aa6d380ee1f40143c/safety/test/0000.parquet"
+  },
+  "s1arena-embodied-0000.parquet": {
+    "sha256": "53ad046f6942f8691a84818ba3d73fca21125f3612fb2596c365e826b9a335d4",
+    "url": "https://huggingface.co/datasets/C-Tianyu/S1-Arena/resolve/9fbe29bd8cf2804a7bdb789aa6d380ee1f40143c/embodied/test/0000.parquet"
+  },
+  "s1arena-struct-0000.parquet": {
+    "sha256": "6ce7f9a1694556b595a19c8e35aa5f7d7e9b7e5ac1bf62f1b58da6f7626a983a",
+    "url": "https://huggingface.co/datasets/C-Tianyu/S1-Arena/resolve/9fbe29bd8cf2804a7bdb789aa6d380ee1f40143c/struct/test/0000.parquet"
+  }
+}

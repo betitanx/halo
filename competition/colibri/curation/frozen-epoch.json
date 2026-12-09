@@ -1,0 +1,135 @@
+{
+  "rows": 888200,
+  "reference_tokens": 222225241,
+  "input_tokens": 221337041,
+  "padded_input_positions_microbatch2": 222059948,
+  "sha256": "5ac7349240a4090cd6cafb3ae5a6ab54923539ced0bae02100130853174814e8",
+  "ordered_ids_sha256": "24fae717e92720cfad66ee085d99faac9e38936273cfb63f7fa56c6457b75bf1",
+  "sources": {
+    "drop": {
+      "rows": 13549,
+      "reference_tokens": 5080179,
+      "license_revision_pairs": [
+        [
+          "CC-BY-SA-4.0",
+          "95cda593fae71b60b5b19f82de3fcf3298c1239c"
+        ]
+      ]
+    },
+    "eikos": {
+      "rows": 6586,
+      "reference_tokens": 3316402,
+      "license_revision_pairs": [
+        [
+          "CC-BY-4.0",
+          "cebb4a26687cb14742fd07c0ebe17387ee51d369"
+        ]
+      ]
+    },
+    "glaive": {
+      "rows": 1216,
+      "reference_tokens": 450465,
+      "license_revision_pairs": [
+        [
+          "Apache-2.0",
+          "e7f4b6456019f5d8bcb991ef0dd67d8ff23221ac"
+        ]
+      ]
+    },
+    "hh": {
+      "rows": 107671,
+      "reference_tokens": 35538016,
+      "license_revision_pairs": [
+        [
+          "MIT",
+          "09be8c5bbc57cb3887f3a9732ad6aa7ec602a1fa"
+        ]
+      ]
+    },
+    "multi": {
+      "rows": 28953,
+      "reference_tokens": 28412504,
+      "license_revision_pairs": [
+        [
+          "CC-BY-4.0",
+          "d0318b7f68f43f7d77797437ce172d899254cd0f"
+        ]
+      ]
+    },
+    "presto": {
+      "rows": 233633,
+      "reference_tokens": 33354898,
+      "license_revision_pairs": [
+        [
+          "CC-BY-4.0",
+          "sha256:1fc671692cceb31fbda17e351e47f2cc52ee8779042f92dc26674cc0cca2167f"
+        ]
+      ]
+    },
+    "procedural-pile": {
+      "rows": 241207,
+      "reference_tokens": 86499990,
+      "license_revision_pairs": [
+        [
+          "CC-BY-4.0",
+          "0e3216537b0cb7df8709c6cae34bfceae6450068"
+        ]
+      ]
+    },
+    "sn92": {
+      "rows": 5308,
+      "reference_tokens": 3539245,
+      "license_revision_pairs": [
+        [
+          "CC-BY-4.0",
+          "2241ec2c5e9812178c3127165d830a3bc8006685"
+        ]
+      ]
+    },
+    "taskmaster": {
+      "rows": 54531,
+      "reference_tokens": 8636900,
+      "license_revision_pairs": [
+        [
+          "CC-BY-4.0",
+          "d92cb6af3005f1dc09c39e75e7daf4a04905e00b"
+        ]
+      ]
+    },
+    "vitaminc": {
+      "rows": 94190,
+      "reference_tokens": 9569958,
+      "license_revision_pairs": [
+        [
+          "CC-BY-SA-3.0",
+          "be6febb761b0b2807687e61e0b5282e459df2fa0"
+        ]
+      ]
+    },
+    "wanli": {
+      "rows": 101356,
+      "reference_tokens": 7826684,
+      "license_revision_pairs": [
+        [
+          "CC-BY-4.0",
+          "61c95318fd71c55b6ba355d76253254615f387ec"
+        ]
+      ]
+    }
+  },
+  "removed_rows": 6016,
+  "replaced_tokens": 5721294,
+  "removed_by_source": {
+    "glaive": 1074,
+    "multi": 4875,
+    "drop": 23,
+    "hh": 12,
+    "vitaminc": 22,
+    "wanli": 10
+  },
+  "replacement_source": "multi",
+  "replacement_languages": {
+    "en": 4843,
+    "pt": 1173
+  }
+}
