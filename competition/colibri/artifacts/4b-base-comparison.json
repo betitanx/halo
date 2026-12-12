@@ -1,0 +1,154 @@
+{
+  "rows": [
+    {
+      "task": "ag",
+      "benchmark": "AG News",
+      "n": 32,
+      "base_valid": 32,
+      "base": 27,
+      "colibri": 28
+    },
+    {
+      "task": "agbr",
+      "benchmark": "Agência Brasil RSS",
+      "n": 10,
+      "base_valid": 10,
+      "base": 6,
+      "colibri": 8
+    },
+    {
+      "task": "nasa",
+      "benchmark": "NASA RSS",
+      "n": 27,
+      "base_valid": 27,
+      "base": 17,
+      "colibri": 13
+    },
+    {
+      "task": "CLadder",
+      "benchmark": "CLadder",
+      "n": 32,
+      "base_valid": 32,
+      "base": 16,
+      "colibri": 21
+    },
+    {
+      "task": "rules",
+      "benchmark": "Regras, negação e permutação",
+      "n": 234,
+      "base_valid": 234,
+      "base": 173,
+      "colibri": 234
+    },
+    {
+      "task": "brighter-en",
+      "benchmark": "BRIGHTER (EN)",
+      "n": 160,
+      "base_valid": 160,
+      "base": 125,
+      "colibri": 118
+    },
+    {
+      "task": "brighter-pt",
+      "benchmark": "BRIGHTER (PT)",
+      "n": 192,
+      "base_valid": 192,
+      "base": 154,
+      "colibri": 171
+    },
+    {
+      "task": "typed",
+      "benchmark": "Typed Decisions",
+      "n": 47,
+      "base_valid": 47,
+      "base": 26,
+      "colibri": 34
+    },
+    {
+      "task": "massive",
+      "benchmark": "MASSIVE",
+      "n": 263,
+      "base_valid": 263,
+      "base": 77,
+      "colibri": 190
+    },
+    {
+      "task": "emotion",
+      "benchmark": "DAIR Emotion",
+      "n": 48,
+      "base_valid": 48,
+      "base": 26,
+      "colibri": 26
+    },
+    {
+      "task": "spamassassin",
+      "benchmark": "SpamAssassin",
+      "n": 48,
+      "base_valid": 48,
+      "base": 44,
+      "colibri": 36
+    },
+    {
+      "task": "mmlu-pro",
+      "benchmark": "MMLU-Pro",
+      "n": 48,
+      "base_valid": 48,
+      "base": 15,
+      "colibri": 23
+    },
+    {
+      "task": "WinoGrande",
+      "benchmark": "WinoGrande",
+      "n": 32,
+      "base_valid": 32,
+      "base": 19,
+      "colibri": 24
+    },
+    {
+      "task": "ARC-Challenge",
+      "benchmark": "ARC Challenge",
+      "n": 32,
+      "base_valid": 32,
+      "base": 29,
+      "colibri": 31
+    },
+    {
+      "task": "BANKING77",
+      "benchmark": "Banking77",
+      "n": 32,
+      "base_valid": 0,
+      "base": 0,
+      "colibri": 29
+    }
+  ],
+  "summary": {
+    "all": {
+      "base": 60.08553126915652,
+      "colibri": 75.21685020140006,
+      "delta": 15.131318932243548,
+      "ci": [
+        10.839764740693978,
+        19.081768930514475
+      ],
+      "wtl": [
+        11,
+        1,
+        3
+      ]
+    },
+    "common": {
+      "base": 64.37735493123913,
+      "colibri": 74.11626807292863,
+      "delta": 9.738913141689515,
+      "ci": [
+        5.2686704867837175,
+        13.88037163863782
+      ],
+      "wtl": [
+        10,
+        1,
+        3
+      ]
+    }
+  }
+}

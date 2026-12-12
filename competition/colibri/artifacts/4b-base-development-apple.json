@@ -1,0 +1,70 @@
+{
+  "requests": 707,
+  "fields": 825,
+  "task_counts": [
+    {
+      "task": "abstention",
+      "requests": 76,
+      "fields": 76,
+      "qwen_correct": 45,
+      "colibri_correct": 46
+    },
+    {
+      "task": "squad",
+      "requests": 152,
+      "fields": 152,
+      "qwen_correct": 122,
+      "colibri_correct": 122
+    },
+    {
+      "task": "mquake",
+      "requests": 114,
+      "fields": 114,
+      "qwen_correct": 114,
+      "colibri_correct": 114
+    },
+    {
+      "task": "qasc",
+      "requests": 77,
+      "fields": 77,
+      "qwen_correct": 72,
+      "colibri_correct": 77
+    },
+    {
+      "task": "belebele",
+      "requests": 232,
+      "fields": 232,
+      "qwen_correct": 161,
+      "colibri_correct": 155
+    },
+    {
+      "task": "s1arena",
+      "requests": 56,
+      "fields": 174,
+      "qwen_correct": 131,
+      "colibri_correct": 129
+    }
+  ],
+  "qwen_macro": 0.7961068096049947,
+  "colibri_macro": 0.8028962492437991,
+  "delta_percentage_points": 0.6789439638804406,
+  "paired_95_interval_pp": [
+    -2.286317492679302,
+    3.718210435263034
+  ],
+  "bootstrap": "5000 paired request-level bootstrap samples independently within task; equal task weights",
+  "base_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+  "colibri_weights_sha256": {
+    "adapter_config.json": "3e0aca110bf710d442e06a05381df9a7a38d32c89cbb42fed3f553f299a0cc44",
+    "adapter_model.safetensors": "7f1a3169eb2f2ad0ca282554076e3b71219e280752dfc92243e70800747232a8",
+    "joint_head_config.json": "da72a7f5fe36a0be5b92c63eb51fc5ef789e9469f9373e94b3b4147694543557",
+    "colibri_config.json": "fe734b144938eb968693972ba39144a641c616dc8eb3f35098e09bd9e89239f1",
+    "joint_head.safetensors": "abd84145716459fe55e656ae115c8ec1d909af277578000628a11e23de7d78c7"
+  },
+  "panel_sha256": "3f30270d5fad036ce52e3afa7f263b20db4e0c8f448d9cb622046c23b618e3ee",
+  "native_fixture_sha256": "f5ba63fc2aba55696dafd4b90ebb0746e17fb9ccd1a00b2531ba826b559e5ae9",
+  "mlx_rtx_baseline_equal_argmax_fields": 816,
+  "archive_rtx_macro": 0.7875113266447205,
+  "device": "Apple M4; Qwen BF16 MLX native SystemOne prompt, Colibri BF16 MLX backbone and BF16 PyTorch CPU decision head; unpadded single-field forwards",
+  "meaning": "Development panel; separate from Decision Index and held-out reserve."
+}

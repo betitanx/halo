@@ -1,0 +1,71 @@
+{
+  "dataset": "betitanx/colibri-decision-training",
+  "dataset_revision": "8f5f5aa7be113c512b0f44d18c1a9c6133811eb7",
+  "writeup": "https://huggingface.co/spaces/betitanx/colibri-decision-models",
+  "stages": [
+    {
+      "stage": "intent",
+      "model": "2b",
+      "rows": 145173,
+      "tokens": 43585420,
+      "path": "intent/2b",
+      "sha256": "417d6d245ab58b00c499c893293317028e1914d2874b3b38e9ff782c060f824a"
+    },
+    {
+      "stage": "inference",
+      "model": "2b",
+      "rows": 38000,
+      "tokens": 3880574,
+      "path": "inference/2b",
+      "sha256": "72aec870dc18a53f3612ab6fa1e5264ef0902a70869036b1e7d5e4d9911b85bb"
+    },
+    {
+      "stage": "intent",
+      "model": "4b",
+      "rows": 145173,
+      "tokens": 114068781,
+      "path": "intent/4b",
+      "sha256": "70800c8630a8734c88f0cecb3e4606d1ad61747c7a334e003d4f1c19b85926de"
+    },
+    {
+      "stage": "inference",
+      "model": "4b",
+      "rows": 38000,
+      "tokens": 11195684,
+      "path": "inference/4b",
+      "sha256": "709fe96040765856eaa0da2a47fa2c7ddc09042b865d15bba7f547eea01a005c"
+    },
+    {
+      "stage": "rules",
+      "model": "4b",
+      "rows": 28000,
+      "tokens": 10801456,
+      "path": "rules/4b",
+      "sha256": "29d85e8f8b09c8b5ef4cca5a90c7f4d87045c095d0847c0bd2dce639d8246f34"
+    },
+    {
+      "stage": "mixed",
+      "model": "4b",
+      "rows": 17152,
+      "tokens": 5245382,
+      "path": "mixed/4b",
+      "sha256": "b4a42d4541d0a0550b49fa73573889e70711a84a5512d8404bf319861af17717"
+    },
+    {
+      "stage": "grounding",
+      "model": "4b",
+      "rows": 16384,
+      "tokens": 7120530,
+      "path": "grounding/4b",
+      "sha256": "0c52ec7532c6f63ae41d71909b77b723e82a35f81a93be7cb1527debfb0e13be"
+    },
+    {
+      "stage": "transfer",
+      "model": "4b",
+      "rows": 3072,
+      "tokens": 1174608,
+      "path": "transfer/4b",
+      "sha256": "be88c94857566ea27fe9ea2a70bc0afade8a8545269a5f228fac77761366529c"
+    }
+  ]
+}

@@ -7,7 +7,7 @@
 # are. Section 7 also says which submission is judged.
 #
 # You submit by pushing your final code, with this file filled in, to your public fork before the cutoff,
-# Dec 10, 11:59 PM CET. Pull requests are not submissions, and nothing replies when you push. The judges
+# Dec 13, 11:59 PM PT (Dec 14, 07:59 UTC). Pull requests are not submissions, and nothing replies when you push. The judges
 # rerun and measure your submission after the cutoff.
 #
 # Nothing checks this file before then. Keep to the fields below and to the type of each value: a key this
@@ -92,7 +92,7 @@ optimization:
   category: ""
   # We recommend FineWeb to test on. Name the dataset and subset you measured on, and if it is not FineWeb,
   # explain why in `dataset_reason`.
-  dataset: ""
+  dataset: "https://huggingface.co/datasets/betitanx/colibri-decision-training"
   subset: ""
   dataset_reason: ""
   post: ""          # Optional: address of your post on X (https://x.com/<you>/status/<number>) about your
@@ -105,10 +105,11 @@ finetune:
   checkpoint: "https://huggingface.co/betitanx/Colibri-2B"        # HuggingFace repo with your checkpoint or adapter. Private while you work;
                         # make it public for your final submission.
   recipe: "competition/colibri/recipes/2b-inference/sky.yaml"
-  command: "cd competition/colibri/recipes/2b-inference && sky launch -y sky.yaml"  # Last stage from the pinned 2B intent checkpoint parent
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
+  command: "python competition/colibri/train_release.py --output /tmp/colibri-trained"  # Last stage from the pinned 2B intent checkpoint parent
+  dataset: "https://huggingface.co/datasets/betitanx/colibri-decision-training"           # where your FULL training dataset is, on HuggingFace
   dataset_code: "competition/colibri/curation"      # path of the code that generated it
   generated_with:
+    - "Helsinki-NLP Marian EN-ROMANCE and ROMANCE-EN (CLINC localization and translation check)"
     - "OpenAI (upstream WANLI): GPT-3"
     - "Anthropic (upstream HH-RLHF): context-distilled 52B and helpfulness policy variants"
     - "Eikos authors (upstream): Qwen3.8-27B"
@@ -125,7 +126,7 @@ finetune:
 # much, and why. A platform you don't disclose there can't count toward its partner's track.
 partner:
   used: "SkyPilot ran five one-RTX PRO 6000 Halo training passes on Modal (US$170.51) and its official benchmarks (US$12.16). HF Jobs ran the companion 4B epochs on one GPU for 4B standard head and two for 4B bilinear head."
-  url: ""           # where to look at what you built, for example a demo
+  url: "https://huggingface.co/spaces/betitanx/colibri-decision-models"           # where to look at what you built, for example a demo
   video: ""
 
 # ------------------------------------------------------------------------------------------------------------
@@ -152,28 +153,31 @@ final_review: false
 #   3. Upload the archive to a Hugging Face repository, public by your final submission, and list its
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
-trajectories: []
+trajectories: ["competition/colibri/artifacts/trajectory.tar.gz"]
 builds_on:
   - "Qwen3.5-2B, the pretrained backbone at 15852e8c16360a2fea060d615a32b45270f8a8fc (https://huggingface.co/Qwen/Qwen3.5-2B)"
   - "Decision Index, official Public evaluation kit at 25c6ec7b6b5f44a216c63c3a700de3a9c6d6699d (https://github.com/apolinario/decision-index)"
   - "Nadia-1.5, prior published decision-model experiments that informed our abstention, evidence and calibration hypotheses (https://framerusercontent.com/assets/1lCPzw9wkxbdSDGt7xEzGg9nq0.pdf)"
   - "artinos/Nadia-1.5-Large at dc7522d0e1537fce32a5d536a2d3f5888398e202 supplies the Clef architecture, native encoding and adapter configuration for the 4B experiments. The heads and adapters are trained from fresh initial weights."
   - "Qwen/Qwen3.5-4B, the frozen backbone for 4B standard head and 4B bilinear head, at 851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a"
-  - "Eleven upstream training sources and the six-task panel sources, credited in competition/colibri/curation/sources.json and competition/colibri/panel-sources.json"
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
+  - "Initial eleven training sources and the six-task panel sources, credited in competition/colibri/curation/sources.json and competition/colibri/panel-sources.json"
+writeup: "https://huggingface.co/spaces/betitanx/colibri-decision-models"         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
 artifacts:
   - "competition/colibri/artifacts/selected-checkpoints.json"
+  - "competition/colibri/artifacts/training-release.json"
+  - "competition/colibri/artifacts/4b-base-comparison.json"
+  - "competition/colibri/artifacts/4b-base-development-apple.json"
   - "competition/colibri/artifacts/4b-retention.csv"
   - "competition/colibri/artifacts/final-continuations-rtx.json"
   - "competition/colibri/artifacts/2b-initial-training.json"
   - "competition/colibri/artifacts/4b-initial-training.json"
   - "competition/colibri/artifacts/seven-run-protocol.json"
 agents: [{name: "Codex", model: "GPT-6"}]          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: "The initial curriculum used converted upstream sources. The continuation pools and stages have separate receipts. The final B stage uses authored synthetic EN and pt-BR procedural evidence scenarios. Some public datasets also carry upstream generated annotations."
+notes: "The accompanying redacted activity traces contain tool names, ordering and return timestamps from project sessions. The initial curriculum used converted upstream sources. The continuation pools and stages have separate receipts. The final B stage uses authored synthetic EN and pt-BR procedural evidence scenarios. Some public datasets also carry upstream generated annotations."
 limitations: "The adapted MQuAKE development cases admit an exact option-to-fact matching shortcut. Many QASC items also expose a complete option in one fact. Separate lexical controls measure how often these cues suffice. Accuracy on these tasks gives limited evidence of multi-hop reasoning."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
